@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <title>Sleeper Web Client</title>
+</head>
+<body>
+    <h1>Sleeper Web Client</h1>
+    <p id="timer">00:00:00</p>
+    <h2>Setup time:</h2>
+    <div class="setup-time">
+        <div class="setup">
+            <input class="setup-input" id="hours" type="number" min="0"/>
+            <label for="hours">Hours</label>
+        </div>
+        <p>:</p>
+        <div class="setup">
+            <input class="setup-input" id="minutes" type="number" min="0" max="59"/>
+            <label for="minutes">Minutes</label>
+        </div>
+        <p>:</p>
+        <div class="setup">
+            <input class="setup-input" id="seconds" type="number" min="0" max="59"/>
+            <label for="seconds">Seconds</label>
+        </div>
+    </div>
+    <button onclick="updateTimer()">Update Desktop Timer</button>
+    <button id="start_btn"></button>
+    <button id="stop_btn"></button>
+    <h2>Use a preset:</h2>
+    <div class="presets">
+        <button onclick="usePreset(5)" class="preset-btn" id="five-min">5 min</button>
+        <button onclick="usePreset(10)" class="preset-btn" id="ten-min">10 min</button>
+        <button onclick="usePreset(30)" class="preset-btn" id="thirty-min">30 min</button>
+        <button onclick="usePreset(60)" class="preset-btn" id="sixty-min">60 min</button>
+    </div>
+    <h2>Set an specific hour</h2>
+    <div class="pick">
+        <input type="time" id="pick-time"/>
+        <button onclick="pickTime()">Pick Time</button>
+    </div>
+    <h2>Action when timer ends:</h2>
+    <div class="actions">
+        <input type="radio" name="actions" value="shutdown" class="actions-radio" id="shutdown" checked/><label for="shutdown">Shutdown</label>
+        <input type="radio" name="actions" value="sleep" class="actions-radio" id="sleep"/><label for="sleep">Sleep</label>
+        <input type="radio" name="actions" value="hibernate" class="actions-radio" id="hibernate"/><label for="hibernate">Hibernate</label>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>

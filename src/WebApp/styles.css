@@ -1,0 +1,48 @@
+:root{
+    --rich-black: #111418;
+    --jordy-blue: #9CC6F9;
+    --platinum: #E1E3E9;
+}
+body{
+    display: flex;
+    flex-flow: column;
+    align-items: center;
+    background-color: var(--rich-black);
+    color: var(--platinum);
+    font-family: "Arial Black";
+}
+
+button, input{
+    color: var(--jordy-blue);
+    background-color: var(--rich-black);
+    border-color: var(--platinum);
+    border-radius: 0.5rem;
+}
+
+.presets, .actions, .pick{
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 5%;
+}
+
+.setup-time{
+    width: 20%;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    gap: 3%;
+}
+
+.setup{
+    display: flex;
+    flex-flow: column wrap;
+    gap: 3%;
+    width: 25%;
+    text-align: center;
+}
+
+input[type="number"]{
+    width: 50%;
+    height: 5vh;
+    font-size: 1.5rem;
+}
