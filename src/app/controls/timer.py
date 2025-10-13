@@ -79,13 +79,13 @@ class Timer:
         # Time inputs row
         self.time_inputs_row = Row(
             [
-                Column([self.hours_input, Text("Horas", size=12)],
+                Column([self.hours_input, Text("Hours", size=12)],
                        horizontal_alignment=CrossAxisAlignment.CENTER),
                 Text(":", size=30, weight="bold"),
-                Column([self.minutes_input, Text("Minutos", size=12)],
+                Column([self.minutes_input, Text("Minutes", size=12)],
                        horizontal_alignment=CrossAxisAlignment.CENTER),
                 Text(":", size=30, weight="bold"),
-                Column([self.seconds_input, Text("Segundos", size=12)],
+                Column([self.seconds_input, Text("Seconds", size=12)],
                        horizontal_alignment=CrossAxisAlignment.CENTER),
             ],
             alignment=MainAxisAlignment.CENTER,
