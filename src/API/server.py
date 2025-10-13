@@ -59,16 +59,14 @@ async def desktop_websocket(websocket: WebSocket):
             data = await websocket.receive_text()
             message = json.loads(data)
 
-            # Desktop sends timer updates
             if message.get("type") == "timer_update":
                 current_timer_state["seconds"] = message.get("seconds", 0)
                 current_timer_state["running"] = message.get("running", False)
                 current_timer_state["mode"] = message.get("mode", "shutdown")
 
-                # Broadcast to all webclients
                 await broadcast_to_web_clients({
                     "type": "timer_update",
-                    "seconds": current_timer_state,
+                    "data": current_timer_state,
                 })
     except WebSocketDisconnect:
         print("Desktop client disconnected")
