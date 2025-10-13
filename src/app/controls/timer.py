@@ -7,6 +7,7 @@ from flet.core.page import Page
 from datetime import datetime, time as dt_time, timedelta
 from .countdown import CountDown
 from ..services import calculate_preset, get_hh_mm_ss, handle_shutdown
+from .websocket_client import WebSocketClient
 
 
 class Timer:
@@ -184,6 +185,11 @@ class Timer:
             value="shutdown",
             on_change=self.change_shutdown_mode
         )
+
+        self.ws_client = WebSocketClient(self)
+
+        # Start WebSocket connection
+        page.run_task(self.ws_client.run)
 
     def adjust_running_timer(self, minutes):
         if not self.running:
