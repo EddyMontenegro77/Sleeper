@@ -1,6 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
     let ws = null;
 
+    const hoursInput = document.getElementById('hours');
+    const minutesInput = document.getElementById('minutes');
+    const secondsInput = document.getElementById('seconds');
+
+    [hoursInput, minutesInput, secondsInput].forEach(input => {
+        input.addEventListener('input', autoUpdateDesktop);
+    });
+
     window.connectToServer = function() {
         const serverInput = (document.getElementById('server-input')?.value.trim() || "localhost:8000");
         const wsUrl = `ws://${serverInput}/ws/web`;
@@ -10,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             ws.onopen = () => {
                 console.log('Connected to server');
+                const connectBtn = document.getElementById('connect-btn');
+                connectBtn.disabled = true;
+                connectBtn.textContent = 'Connected';
                 updateConnectionStatus(true);
             };
 
@@ -17,7 +28,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 const data = JSON.parse(e.data);
                 if (data.type === 'timer_update') {
                     updateTimerDisplay(data.data.seconds);
-                    updateSetupTime(data.data.seconds);
 
                     const modeRadio = document.querySelector(`input[value="${data.data.mode}"]`);
                     if (modeRadio) modeRadio.checked = true;
@@ -50,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.stopTimer = function() {
         sendMessage({ type: 'stop_timer' });
+        updateTimerDisplay(0)
     };
 
     window.updateTimer = function() {
@@ -109,9 +120,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateTimerDisplay(seconds) {
-        const hours = Math.floor(seconds / 3600);
-        const minutes = Math.floor((seconds % 3600) / 60);
-        const secs = seconds % 60;
+        if (seconds > 0) {
+            hours = Math.floor(seconds / 3600);
+            minutes = Math.floor((seconds % 3600) / 60);
+            secs = seconds % 60;
+        }
+        else{
+            hours = 0
+            minutes = 0
+            secs = 0;
+        }
+
         document.getElementById('timer').textContent =
             `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
@@ -120,6 +139,14 @@ document.addEventListener("DOMContentLoaded", () => {
         document.getElementById('hours').value = Math.floor(seconds / 3600);
         document.getElementById('minutes').value = Math.floor((seconds % 3600) / 60);
         document.getElementById('seconds').value = seconds % 60;
+
+        autoUpdateDesktop()
+    }
+
+    function autoUpdateDesktop() {
+        const seconds = getSetup();
+        const mode = getSelectedAction();
+        sendMessage({ type: 'set_timer', seconds: seconds, mode: mode });
     }
 
     function getPickTime() {

@@ -12,7 +12,7 @@
             <div id="connection-status" class="disconnected">Disconnected</div>
 
             <input type="text" id="server-input" placeholder="Server URL (e.g., 192.168.1.100:8000)" value="localhost:8000"/>
-            <button onclick="connectToServer()" class="connect-btn">Connect</button>
+            <button onclick="connectToServer()" class="connect-btn" id="connect-btn">Connect</button>
 
             <p id="timer">00:00:00</p>
 
@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <button onclick="updateTimer()" class="update-btn">Update Desktop Timer</button>
+            <button onclick="updateTimer()" class="update-btn" hidden>Update Desktop Timer</button>
 
             <div class="action-buttons">
                 <button onclick="startTimer()" id="start_btn" class="start-btn">Start</button>

@@ -6,6 +6,7 @@
     --danger-red: #F44336;
     --warning-yellow: #FFC107;
     --warning-orange: #FF9800;
+    --pigment-green: #4DAE50;
 }
 
 * {
@@ -153,6 +154,13 @@ button:active {
     margin-bottom: 15px;
     font-size: 1.1rem;
     padding: 14px;
+}
+
+#connect-btn:disabled {
+    background-color: var(--pigment-green);
+    color: var(--platinum);
+    cursor: not-allowed;
+    pointer-events: none;
 }
 
 .action-buttons {
