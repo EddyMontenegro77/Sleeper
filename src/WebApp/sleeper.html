@@ -1,51 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="styles.css">
-    <title>Sleeper Web Client</title>
-</head>
-<body>
-    <h1>Sleeper Web Client</h1>
-    <p id="timer">00:00:00</p>
-    <h2>Setup time:</h2>
-    <div class="setup-time">
-        <div class="setup">
-            <input class="setup-input" id="hours" type="number" min="0"/>
-            <label for="hours">Hours</label>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <title>Sleeper Web Client</title>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Sleeper Web Client</h1>
+            <div id="connection-status" class="disconnected">Disconnected</div>
+
+            <input type="text" id="server-input" placeholder="Server URL (e.g., 192.168.1.100:8000)" value="localhost:8000"/>
+            <button onclick="connectToServer()" class="connect-btn">Connect</button>
+
+            <p id="timer">00:00:00</p>
+
+            <h2>Setup time:</h2>
+            <div class="setup-time">
+                <div class="setup">
+                    <input class="setup-input" id="hours" type="number" min="0" value="0"/>
+                    <label for="hours">Hours</label>
+                </div>
+                <p>:</p>
+                <div class="setup">
+                    <input class="setup-input" id="minutes" type="number" min="0" max="59" value="0"/>
+                    <label for="minutes">Minutes</label>
+                </div>
+                <p>:</p>
+                <div class="setup">
+                    <input class="setup-input" id="seconds" type="number" min="0" max="59" value="0"/>
+                    <label for="seconds">Seconds</label>
+                </div>
+            </div>
+
+            <button onclick="updateTimer()" class="update-btn">Update Desktop Timer</button>
+
+            <div class="action-buttons">
+                <button onclick="startTimer()" id="start_btn" class="start-btn">Start</button>
+                <button onclick="stopTimer()" id="stop_btn" class="stop-btn">Stop</button>
+            </div>
+
+            <h2>Quick Adjust (minutes):</h2>
+            <div class="adjust-buttons">
+                <button class="adjust-btn minus" onclick="adjustTimer(-10)">-10</button>
+                <button class="adjust-btn minus" onclick="adjustTimer(-5)">-5</button>
+                <button class="adjust-btn minus" onclick="adjustTimer(-1)">-1</button>
+                <button class="adjust-btn plus" onclick="adjustTimer(1)">+1</button>
+                <button class="adjust-btn plus" onclick="adjustTimer(5)">+5</button>
+                <button class="adjust-btn plus" onclick="adjustTimer(10)">+10</button>
+            </div>
+
+            <h2>Use a preset:</h2>
+            <div class="presets">
+                <button onclick="usePreset(5)" class="preset-btn">5 min</button>
+                <button onclick="usePreset(10)" class="preset-btn">10 min</button>
+                <button onclick="usePreset(30)" class="preset-btn">30 min</button>
+                <button onclick="usePreset(60)" class="preset-btn">60 min</button>
+            </div>
+
+            <h2>Set a specific hour:</h2>
+            <div class="pick">
+                <input type="time" id="pick-time"/>
+                <button onclick="pickTime()">Pick Time</button>
+            </div>
+
+            <h2>Action when timer ends:</h2>
+            <div class="actions">
+                <label>
+                    <input type="radio" name="actions" value="shutdown" class="actions-radio" checked/>
+                    Shutdown
+                </label>
+                <label>
+                    <input type="radio" name="actions" value="sleep" class="actions-radio"/>
+                    Sleep
+                </label>
+                <label>
+                    <input type="radio" name="actions" value="hibernate" class="actions-radio"/>
+                    Hibernate
+                </label>
+            </div>
         </div>
-        <p>:</p>
-        <div class="setup">
-            <input class="setup-input" id="minutes" type="number" min="0" max="59"/>
-            <label for="minutes">Minutes</label>
-        </div>
-        <p>:</p>
-        <div class="setup">
-            <input class="setup-input" id="seconds" type="number" min="0" max="59"/>
-            <label for="seconds">Seconds</label>
-        </div>
-    </div>
-    <button onclick="updateTimer()">Update Desktop Timer</button>
-    <button id="start_btn"></button>
-    <button id="stop_btn"></button>
-    <h2>Use a preset:</h2>
-    <div class="presets">
-        <button onclick="usePreset(5)" class="preset-btn" id="five-min">5 min</button>
-        <button onclick="usePreset(10)" class="preset-btn" id="ten-min">10 min</button>
-        <button onclick="usePreset(30)" class="preset-btn" id="thirty-min">30 min</button>
-        <button onclick="usePreset(60)" class="preset-btn" id="sixty-min">60 min</button>
-    </div>
-    <h2>Set an specific hour</h2>
-    <div class="pick">
-        <input type="time" id="pick-time"/>
-        <button onclick="pickTime()">Pick Time</button>
-    </div>
-    <h2>Action when timer ends:</h2>
-    <div class="actions">
-        <input type="radio" name="actions" value="shutdown" class="actions-radio" id="shutdown" checked/><label for="shutdown">Shutdown</label>
-        <input type="radio" name="actions" value="sleep" class="actions-radio" id="sleep"/><label for="sleep">Sleep</label>
-        <input type="radio" name="actions" value="hibernate" class="actions-radio" id="hibernate"/><label for="hibernate">Hibernate</label>
-    </div>
-    <script src="scripts.js"></script>
-</body>
+
+        <script src="scripts.js"></script>
+    </body>
 </html>
