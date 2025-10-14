@@ -2,6 +2,7 @@ import flet as ft
 import multiprocessing
 import uvicorn
 import time
+import socket
 import os
 from app.controls import Timer
 from API.server import app as fastapi_app
@@ -13,6 +14,15 @@ def run_api_server():
     """Run FastAPI server in a separate process"""
     uvicorn.run(fastapi_app, host="0.0.0.0", port=8000, log_level="warning")
 
+def wait_for_server(host, port, timeout=5):
+    start = time.time()
+    while time.time() - start < timeout:
+        try:
+            with socket.create_connection((host, port), timeout=1):
+                return True
+        except OSError:
+            time.sleep(0.1)
+    return False
 
 def main(page: ft.Page):
     page.title = "Sleeper"
@@ -31,14 +41,16 @@ def main(page: ft.Page):
         weight="bold"
     )
 
-    # Wait a bit for API server to start
-    time.sleep(2)
-
     timer = Timer(page)
     timer_control = timer.build()
 
     # Get IP and gen QR
     local_ip = get_local_ip()
+
+    # Check if API is up
+    if wait_for_server(local_ip, 8000):
+        print("API Server ready")
+
     query_param = f"server={local_ip}:8000"
     url = f"http://{local_ip}:8000/sleeper-web?{query_param}"
 
@@ -149,8 +161,12 @@ if __name__ == "__main__":
     print("Starting Desktop App...")
 
     try:
-        # Start Flet app
-        ft.app(target=main, assets_dir="assets")
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+        assets_dir = os.path.join(base_dir, "assets")
+        os.makedirs(assets_dir, exist_ok=True)
+
+        # Start Flet App
+        ft.app(target=main, assets_dir=assets_dir)
     finally:
         # Clean up API server when app closes
         print("Shutting down API Server...")
