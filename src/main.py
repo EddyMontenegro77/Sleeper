@@ -2,6 +2,7 @@ import flet as ft
 import multiprocessing
 import uvicorn
 import time
+import os
 from app.controls import Timer
 from API.server import app as fastapi_app
 from app.services.network_utilities import get_local_ip
@@ -40,7 +41,12 @@ def main(page: ft.Page):
     local_ip = get_local_ip()
     query_param = f"server={local_ip}:8000"
     url = f"http://{local_ip}:8000/sleeper-web?{query_param}"
-    qr_filename = generate_qr_file(url, "assets/sleeper_web_QR.png")
+
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    assets_dir = os.path.join(base_dir, "assets")
+    os.makedirs(assets_dir, exist_ok=True)
+    qr_filename = os.path.join(assets_dir, "sleeper_web_QR.png")
+    generate_qr_file(url, qr_filename)
 
     qr_container = ft.Container(
         content=ft.Column(

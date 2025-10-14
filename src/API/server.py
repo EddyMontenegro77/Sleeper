@@ -1,7 +1,8 @@
-from fastapi import FastAPI, WebSocket
-from starlette.middleware.cors import CORSMiddleware
 import json
 import uvicorn
+import os
+from fastapi import FastAPI, WebSocket
+from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import FileResponse
 from starlette.staticfiles import StaticFiles
 
@@ -17,13 +18,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+webapp_dir = os.path.join(base_dir, "WebApp")
+sleeper_html = os.path.join(webapp_dir, "sleeper.html")
+
 try:
-    app.mount("/static", StaticFiles(directory="WebApp"), name="static")
+    if os.path.isdir(webapp_dir):
+        app.mount("/static", StaticFiles(directory=webapp_dir), name="static")
+    else:
+        print(f"WebApp not found at {webapp_dir}")
 
     @app.get("/sleeper-web")
     async def serve_sleeper_web():
         """Serve the web client HTML"""
-        return FileResponse("WebApp/sleeper.html")
+        if os.path.exists(sleeper_html):
+            return FileResponse(sleeper_html)
+        return {"error": "sleeper.html not found"}
 except Exception as e:
     print(f"WebApp not found: {e}")
 
