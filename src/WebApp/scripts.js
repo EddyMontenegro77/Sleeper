@@ -5,6 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const minutesInput = document.getElementById('minutes');
     const secondsInput = document.getElementById('seconds');
 
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('server-input').value = params.get("server");
+
+
     [hoursInput, minutesInput, secondsInput].forEach(input => {
         input.addEventListener('input', autoUpdateDesktop);
     });
