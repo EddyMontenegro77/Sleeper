@@ -87,7 +87,8 @@ python src/main.py
 
 ### 5. **Build**
 
-For building just run ```build.bat```. Make sure to have Visual Studio and "Desktop development with C++" workload installed.
+For building just run ```build.bat```. Make sure to have Visual Studio and "Desktop development with C++" workload installed and
+turn on developer mode with ```start ms-settings:developers``` in Windows and check the box to enable it.
 
 ## Sleeper Interface
 ![Sleeper Desktop standard interface](https://i.imgur.com/NXDIXa2.png "Sleeper Interface")
