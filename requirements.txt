@@ -1,7 +1,8 @@
 # Flet - Desktop GUI Framework
 flet>=0.28.3
+flet-desktop<=0.28.3
 
-# FastAPI - Web API Framework (con CLI y dependencias estándar)
+# FastAPI
 fastapi[standard]>=0.115.0
 
 # ASGI Server
