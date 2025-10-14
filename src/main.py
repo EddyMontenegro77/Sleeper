@@ -4,6 +4,7 @@ import uvicorn
 import time
 import socket
 import os
+import sys
 from app.controls import Timer
 from API.server import app as fastapi_app
 from app.services.network_utilities import get_local_ip
@@ -12,6 +13,9 @@ from app.services.qr_utilities import generate_qr_file
 
 def run_api_server():
     """Run FastAPI server in a separate process"""
+    if getattr(sys, 'frozen', False):
+        sys.stdout = open(os.devnull, 'w')
+        sys.stderr = open(os.devnull, 'w')
     uvicorn.run(fastapi_app, host="0.0.0.0", port=8000, log_level="warning")
 
 def wait_for_server(host, port, timeout=5):
@@ -53,6 +57,14 @@ def main(page: ft.Page):
 
     query_param = f"server={local_ip}:8000"
     url = f"http://{local_ip}:8000/sleeper-web?{query_param}"
+
+    # Handle paths for both development and frozen exe
+    if getattr(sys, 'frozen', False):
+        # Running as compiled exe
+        base_dir = sys._MEIPASS  # ← PyInstaller extracts files here
+    else:
+        # Running in normal Python
+        base_dir = os.path.dirname(os.path.abspath(__file__))
 
     base_dir = os.path.dirname(os.path.abspath(__file__))
     assets_dir = os.path.join(base_dir, "assets")
@@ -154,6 +166,14 @@ def main(page: ft.Page):
 
 if __name__ == "__main__":
     # Start API server in background process
+    multiprocessing.freeze_support() # Required for Windows executable to prevent infinite loops
+
+    if getattr(sys, 'frozen', False):
+        if sys.stdout is None:
+            sys.stdout = open(os.devnull, 'w')
+        if sys.stderr is None:
+            sys.stderr = open(os.devnull, 'w')
+
     api_process = multiprocessing.Process(target=run_api_server, daemon=True)
     api_process.start()
 
