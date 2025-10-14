@@ -161,3 +161,4 @@ cython_debug/
 
 # Flet
 storage/
+/src/sleeper_web_QR.png
