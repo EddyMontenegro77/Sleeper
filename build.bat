@@ -16,6 +16,17 @@ if not exist "src\main.py" (
     exit /b 1
 )
 
+REM Check for icon
+set ICON_PARAM=
+if exist "src\sleeper_icon.ico" (
+    echo ✅ Icon found: src\assets\sleeper_icon.ico
+    set ICON_PARAM=--icon src\assets\sleeper_icon.ico
+) else (
+    echo ⚠️  Warning: No icon found, using default Flet icon
+    echo    To add custom icon, place sleeper_icon.ico in src folder
+)
+
+
 REM Activate virtualenv
 if exist ".venv\Scripts\activate.bat" (
     call .venv\Scripts\activate
