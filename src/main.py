@@ -5,7 +5,7 @@ import time
 from app.controls import Timer
 from API.server import app as fastapi_app
 from app.services.network_utilities import get_local_ip
-from app.services.qr_utilities import generate_png_qr
+from app.services.qr_utilities import generate_qr_file
 
 
 def run_api_server():
@@ -17,6 +17,12 @@ def main(page: ft.Page):
     page.title = "Sleeper"
     page.window.center()
     page.scroll = ft.ScrollMode.AUTO
+
+    page.window.width = 1000
+    page.window.height = 800
+    page.window.min_width = 800
+    page.window.min_height = 600
+    page.window.resizable = True
 
     title = ft.Text(
         value="Sleeper",
@@ -34,34 +40,71 @@ def main(page: ft.Page):
     local_ip = get_local_ip()
     query_param = f"server={local_ip}:8000"
     url = f"http://{local_ip}:8000/sleeper-web?{query_param}"
-    qr_data_uri = generate_png_qr(url)
+    qr_filename = generate_qr_file(url, "assets/sleeper_web_QR.png")
 
-    qr_container = ft.Column(
-        [
-            ft.Image(src="sleeper_web_QR.png", width=200, height=200),
-            ft.TextButton(
-                text=f"Open Web Client",
-                url=url,
-                url_target="_blank",
-                style=ft.ButtonStyle(
-                    color=ft.Colors.BLUE,
-                    overlay_color=ft.Colors.BLUE_100,
-                    padding=10,
+    qr_container = ft.Container(
+        content=ft.Column(
+            [
+                ft.Text(
+                    "Web Control",
+                    size=20,
+                    weight="bold",
+                    color=ft.Colors.BLACK,
+                    text_align=ft.TextAlign.CENTER
                 ),
-            ),
-        ],
-        spacing=10,
-        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                ft.Container(
+                    content=ft.Image(
+                        src=qr_filename,
+                        width=200,
+                        height=200,
+                        fit=ft.ImageFit.CONTAIN
+                    ),
+                    padding=10,
+                    bgcolor=ft.Colors.WHITE,
+                    border_radius=10,
+                ),
+                ft.ElevatedButton(
+                    text="Open Web Client",
+                    icon=ft.Icons.OPEN_IN_BROWSER,
+                    url=url,
+                    url_target="_blank",
+                    height=50,
+                    width=200,
+                    style=ft.ButtonStyle(
+                        text_style=ft.TextStyle(size=16, weight="bold")
+                    ),
+                ),
+                ft.Text(
+                    f"Remote URL: {local_ip}:8000/sleeper-web",
+                    size=12,
+                    color=ft.Colors.GREY_700,
+                    text_align=ft.TextAlign.CENTER
+                ),
+            ],
+            spacing=15,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        ),
+        padding=20,
+        border=ft.border.all(2, ft.Colors.BLUE_GREY_400),
+        border_radius=15,
+        bgcolor=ft.Colors.BLUE_GREY_50,
     )
 
-    main_row = ft.Row(
+    main_content = ft.ResponsiveRow(
         [
-            qr_container,
-            timer_control
+            ft.Container(
+                content=qr_container,
+                col={"sm": 12, "md": 4, "lg": 4},
+                alignment=ft.alignment.center,
+            ),
+            ft.Container(
+                content=timer_control,
+                col={"sm": 12, "md": 8, "lg": 8},
+                alignment=ft.alignment.center,
+            ),
         ],
         alignment=ft.MainAxisAlignment.CENTER,
-        vertical_alignment=ft.CrossAxisAlignment.CENTER,
-        spacing=20
+        vertical_alignment=ft.CrossAxisAlignment.START,
     )
 
     # Handle window close event
@@ -79,16 +122,14 @@ def main(page: ft.Page):
     )
 
     page.add(
-        ft.Container(
-            content=ft.Column(
-                [
-                    title,
-                    main_row
-                ],
-                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                spacing=15
-            ),
-            alignment=ft.alignment.center,
+        ft.Column(
+            [
+                title,
+                main_content
+            ],
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+            spacing=20,
+            scroll=ft.ScrollMode.AUTO,
         )
     )
 
