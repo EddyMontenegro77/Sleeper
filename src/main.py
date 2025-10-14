@@ -72,6 +72,8 @@ def main(page: ft.Page):
     qr_filename = os.path.join(assets_dir, "sleeper_web_QR.png")
     generate_qr_file(url, qr_filename)
 
+    page.window.icon = os.path.join(assets_dir, "sleeper_icon.ico")
+
     qr_container = ft.Container(
         content=ft.Column(
             [
