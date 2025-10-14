@@ -50,32 +50,32 @@ Before running the app, make sure the following Python packages are installed (o
 
 ## Installation
 
-1. Clone the repository:
+### 1. **Clone the repository:**
 
-```bash
+```
 git clone https://github.com/EddyMontenegro77/Sleeper.git
 cd Sleeper
 ```
 
-2. (Optional) Create a virtual environment:
-```bash
+### 2. **(Optional) Create a virtual environment:**
+```
 python -m venv .venv
 ```
-3. Activate Virtual environment
+### 3. **Activate Virtual environment**
 
 **Windows:**
-```bash
+```
 .venv\Scripts\activate
 ```
 
 **Linux/macOS:**
-```bash
+```
 source .venv/bin/activate
 ```
-4. Usage
+### 4. **Usage**
 
 Use the installer o run the following command:
-```bash
+```
 python src/main.py
 ```
 - The desktop app will start along with the FastAPI web server.
@@ -84,6 +84,10 @@ python src/main.py
 - Control the timer from either the desktop app or the web client. Changes are synchronized in real-time.
 
 **Note:** The web client connects via your local IP. Ensure that your mobile device is on the same network.
+
+### 5. **Build**
+
+For building just run ```build.bat```. Make sure to have Visual Studio and "Desktop development with C++" workload installed.
 
 ## Sleeper Interface
 ![Sleeper Desktop standard interface](https://i.imgur.com/NXDIXa2.png "Sleeper Interface")
