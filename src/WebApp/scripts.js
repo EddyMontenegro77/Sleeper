@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
     let ws = null;
+    let lastKnownMode = null;
 
     const hoursInput = document.getElementById('hours');
     const minutesInput = document.getElementById('minutes');
@@ -7,6 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const params = new URLSearchParams(window.location.search);
     document.getElementById('server-input').value = params.get("server");
+
+    document.getElementsByName('actions').forEach(radio => {
+        radio.addEventListener('change', () => {
+            lastKnownMode = radio.value;
+            autoUpdateDesktop();
+        });
+    });
 
 
     [hoursInput, minutesInput, secondsInput].forEach(input => {
@@ -33,8 +41,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (data.type === 'timer_update') {
                     updateTimerDisplay(data.data.seconds);
 
-                    const modeRadio = document.querySelector(`input[value="${data.data.mode}"]`);
-                    if (modeRadio) modeRadio.checked = true;
+                    if (data.data.mode !== lastKnownMode) {
+                        const modeRadio = document.querySelector(`input[value="${data.data.mode}"]`);
+                        if (modeRadio && !modeRadio.checked) {
+                            modeRadio.checked = true;
+                            lastKnownMode = data.data.mode;
+                        }
+                    }
 
                     updateTimerWarning(data);
                 } else if (data.type === 'error') {
@@ -124,6 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateTimerDisplay(seconds) {
+        let hours, minutes, secs;
         if (seconds > 0) {
             hours = Math.floor(seconds / 3600);
             minutes = Math.floor((seconds % 3600) / 60);
