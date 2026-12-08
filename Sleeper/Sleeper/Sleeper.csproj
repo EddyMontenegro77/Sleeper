@@ -12,4 +12,9 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Sleeper.Application\Sleeper.Application.csproj" />
+    <ProjectReference Include="..\Sleeper.Infrastructure\Sleeper.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

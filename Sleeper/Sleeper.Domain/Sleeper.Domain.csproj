@@ -6,8 +6,4 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Sleeper.Application\Sleeper.Application.csproj" />
-  </ItemGroup>
-
 </Project>
