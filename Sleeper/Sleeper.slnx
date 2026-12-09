@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Sleeper.Application/Sleeper.Application.csproj" />
+  <Project Path="Sleeper.Domain/Sleeper.Domain.csproj" />
+  <Project Path="Sleeper.Infrastructure/Sleeper.Infrastructure.csproj" />
+  <Project Path="Sleeper.Tests/Sleeper.Tests.csproj" />
+  <Project Path="Sleeper/Sleeper.csproj" />
+</Solution>
