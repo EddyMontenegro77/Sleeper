@@ -85,4 +85,18 @@ public class ConnectionServiceTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => Create(port: port));
     }
+
+    [Fact]
+    public void Constructor_NullNetwork_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new ConnectionService(null!, new ConnectionOptions(8000)));
+    }
+
+    [Fact]
+    public void Constructor_NullOptions_Throws()
+    {
+        Assert.Throws<ArgumentNullException>(() =>
+            new ConnectionService(new FakeNetworkInfo("192.168.1.20"), null!));
+    }
 }

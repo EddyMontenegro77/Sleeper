@@ -1,10 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+	<TargetFramework>net10.0-windows</TargetFramework>
 	<OutputType>Exe</OutputType>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<UseWPF>true</UseWPF>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,7 @@
     <ProjectReference Include="..\Sleeper.Application\Sleeper.Application.csproj" />
     <ProjectReference Include="..\Sleeper.Domain\Sleeper.Domain.csproj" />
     <ProjectReference Include="..\Sleeper.Infrastructure\Sleeper.Infrastructure.csproj" />
+    <ProjectReference Include="..\Sleeper\Sleeper.csproj" />
   </ItemGroup>
 
 </Project>
