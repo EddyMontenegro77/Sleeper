@@ -29,7 +29,7 @@ public sealed class TimerBroadcaster : IDisposable
 
         try
         {
-            await SendAsync(client, _service.GetRemainingTime(), ct);
+            await SendAsync(client, _service.GetRemainingTime(), _service.IsRunning, ct);
 
             var buffer = new byte[256];
             while (socket.State == WebSocketState.Open)
@@ -56,18 +56,22 @@ public sealed class TimerBroadcaster : IDisposable
     private async Task BroadcastAsync(TimeSpan remaining) =>
         await Task.WhenAll(_clients.Values.Select(c => TrySendAsync(c, remaining)));
 
-    private static async Task TrySendAsync(Client client, TimeSpan remaining)
+    private async Task TrySendAsync(Client client, TimeSpan remaining)
     {
-        try { await SendAsync(client, remaining, CancellationToken.None); }
+        try { await SendAsync(client, remaining, _service.IsRunning, CancellationToken.None); }
         catch (Exception ex) when (ex is WebSocketException or ObjectDisposedException or InvalidOperationException) { }
     }
 
-    private static async Task SendAsync(Client client, TimeSpan remaining, CancellationToken ct)
+    private static async Task SendAsync(
+        Client client,
+        TimeSpan remaining,
+        bool isRunning,
+        CancellationToken ct)
     {
         if (client.Socket.State != WebSocketState.Open) return;
 
         var bytes = JsonSerializer.SerializeToUtf8Bytes(
-            new TimerStateMessage("remaining", remaining.TotalSeconds), Json);
+            new TimerStateMessage("remaining", remaining.TotalSeconds, isRunning), Json);
 
         await client.SendLock.WaitAsync(ct);
         try { await client.Socket.SendAsync(bytes, WebSocketMessageType.Text, true, ct); }

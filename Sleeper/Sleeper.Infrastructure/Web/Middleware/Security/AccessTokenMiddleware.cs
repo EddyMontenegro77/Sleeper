@@ -23,5 +23,5 @@ public sealed class AccessTokenMiddleware(RequestDelegate next, IConnectionServi
     }
 
     private static bool RequiresToken(PathString path) =>
-        path.StartsWithSegments("/timer") || path.StartsWithSegments("/ws");
+        path == "/" || path.StartsWithSegments("/timer") || path.StartsWithSegments("/ws");
 }
