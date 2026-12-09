@@ -1,5 +1,4 @@
 ﻿using Sleeper.Domain.Enums.System;
-using System;
 
 namespace Sleeper.Domain.Entities.System
 {
