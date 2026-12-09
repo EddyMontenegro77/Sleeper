@@ -5,6 +5,7 @@ namespace Sleeper.Application.Interfaces.System
     public interface ITaskSchedulerService
     {
         event Action<TimeSpan>? RemainingTimeChanged;
+        bool IsRunning { get; }
 
         public void ScheduleTask(SystemAction action, long timeSettledInSeconds);
         void Pause();

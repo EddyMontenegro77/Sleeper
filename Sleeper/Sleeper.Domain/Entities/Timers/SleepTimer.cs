@@ -15,6 +15,11 @@ namespace Sleeper.Domain.Entities.Timers
         public event Action? Finished;
         public event Action<TimeSpan>? RemainingTimeChanged;
 
+        public bool IsRunning
+        {
+            get { lock (_gate) { return _cts is not null; } }
+        }
+
         public SleepTimer(long timeSettled = DefaultDurationInSecondsValue)
         {
             _timeSettled = TimeSpan.FromSeconds(timeSettled);

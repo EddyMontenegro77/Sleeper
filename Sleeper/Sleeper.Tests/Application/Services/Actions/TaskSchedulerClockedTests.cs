@@ -133,7 +133,10 @@ namespace Sleeper.Tests.Application.Services.System
                 TaskCreationOptions.RunContinuationsAsynchronously);
 
             service.RemainingTimeChanged += remaining =>
-                receivedUpdate.TrySetResult(remaining);
+            {
+                if (remaining == TimeSpan.FromSeconds(2))
+                    receivedUpdate.TrySetResult(remaining);
+            };
 
             service.ScheduleTask(Sleep, 3);
 

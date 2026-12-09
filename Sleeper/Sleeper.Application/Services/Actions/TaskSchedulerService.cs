@@ -12,6 +12,7 @@ namespace Sleeper.Application.Services.System
         private SystemAction? _action;
 
         public event Action<TimeSpan>? RemainingTimeChanged;
+        public bool IsRunning => _timer.IsRunning;
 
         public TaskSchedulerService(ISystemActionExecutor executor)
         {
@@ -30,6 +31,7 @@ namespace Sleeper.Application.Services.System
             _action = action;
             _timer.SetDuration(timeSettledInSeconds);
             _timer.Start();
+            NotifyRemainingTimeChanged();
         }
 
         private async Task HandleFinishedAsync()
@@ -47,10 +49,32 @@ namespace Sleeper.Application.Services.System
             }
         }
 
-        public void Pause() => _timer.Pause();
-        public void Resume() => _timer.Resume();
-        public void Cancel() => _timer.Stop();
-        public void Adjust(long seconds) => _timer.AdjustDurationBySeconds(seconds);
+        public void Pause()
+        {
+            _timer.Pause();
+            NotifyRemainingTimeChanged();
+        }
+
+        public void Resume()
+        {
+            _timer.Resume();
+            NotifyRemainingTimeChanged();
+        }
+
+        public void Cancel()
+        {
+            _timer.Stop();
+            NotifyRemainingTimeChanged();
+        }
+
+        public void Adjust(long seconds)
+        {
+            _timer.AdjustDurationBySeconds(seconds);
+            NotifyRemainingTimeChanged();
+        }
+
         public TimeSpan GetRemainingTime() => _timer.GetRemainingTime();
+
+        private void NotifyRemainingTimeChanged() => RemainingTimeChanged?.Invoke(_timer.GetRemainingTime());
     }
 }

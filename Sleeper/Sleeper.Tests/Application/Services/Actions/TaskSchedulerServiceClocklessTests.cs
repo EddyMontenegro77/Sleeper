@@ -51,5 +51,36 @@ namespace Sleeper.Tests.Application.Services.System
 
             Assert.InRange(remaining.TotalSeconds, 89, 90);
         }
+
+        [Fact]
+        public void Cancel_RestoresScheduledDuration()
+        {
+            var service = new TaskSchedulerService(new FakeSystemActionExecutor());
+
+            service.ScheduleTask(Sleep, 60);
+            service.Adjust(30);
+            service.Cancel();
+
+            Assert.Equal(TimeSpan.FromSeconds(60), service.GetRemainingTime());
+        }
+
+        [Fact]
+        public void IsRunning_TracksSchedulePauseResumeAndCancel()
+        {
+            var service = new TaskSchedulerService(new FakeSystemActionExecutor());
+            var runningStates = new List<bool>();
+            service.RemainingTimeChanged += _ => runningStates.Add(service.IsRunning);
+
+            service.ScheduleTask(Sleep, 3600);
+            Assert.True(service.IsRunning);
+            service.Pause();
+            Assert.False(service.IsRunning);
+            service.Resume();
+            Assert.True(service.IsRunning);
+            service.Cancel();
+
+            Assert.False(service.IsRunning);
+            Assert.Equal(new[] { true, false, true, false }, runningStates);
+        }
     }
 }
