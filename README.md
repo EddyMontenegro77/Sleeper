@@ -18,7 +18,7 @@ Sleeper is a Windows desktop timer built with **WPF on .NET 10**. It starts an e
 - Windows (the desktop project targets `net10.0-windows` and uses WPF).
 - .NET 10 SDK.
 
-The repository is a .NET solution and has no Python runtime or Python package dependencies. NuGet dependencies are declared in the project files and are restored by the .NET CLI.
+The repository is a .NET solution. NuGet dependencies are declared in the project files and are restored by the .NET CLI.
 
 ## Build and run
 
@@ -37,6 +37,21 @@ When the app opens, use the displayed QR code or connection URL on a device conn
 ```powershell
 dotnet test Sleeper/Sleeper.slnx
 ```
+
+## Architecture
+
+Sleeper was designed using **Clean Architecture** principles, separating the application into distinct layers with clear responsibilities and dependencies.
+
+The architecture promotes separation of concerns, maintainability, and testability by keeping the core business logic independent of external frameworks and infrastructure.
+
+The main components are:
+
+- **Domain:** Contains the core business rules, entities, and timer logic.
+- **Application:** Defines the application use cases and coordinates interactions between the domain and external components.
+- **Infrastructure:** Handles external concerns such as system actions, persistence, and other technical implementations.
+- **Presentation:** Includes the WPF desktop interface and the embedded ASP.NET Core web controller.
+
+The application follows the Dependency Inversion Principle, keeping business logic independent of UI frameworks and infrastructure details.
 
 ## Screenshots
 
