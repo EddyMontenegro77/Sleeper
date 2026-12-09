@@ -4,6 +4,8 @@ namespace Sleeper.Application.Interfaces.System
 {
     internal interface ITaskSchedulerService
     {
+        event Action<TimeSpan>? RemainingTimeChanged;
+
         public void ScheduleTask(SystemAction action, long timeSettledInSeconds);
         void Pause();
         void Resume();

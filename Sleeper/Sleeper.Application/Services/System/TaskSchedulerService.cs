@@ -11,10 +11,13 @@ namespace Sleeper.Application.Services.System
         private readonly ISystemActionExecutor _executor;
         private SystemAction? _action;
 
+        public event Action<TimeSpan>? RemainingTimeChanged;
+
         public TaskSchedulerService(ISystemActionExecutor executor)
         {
             _executor = executor;
             _timer.Finished += () => _ = HandleFinishedAsync();
+            _timer.RemainingTimeChanged += remaining => RemainingTimeChanged?.Invoke(remaining);
         }
 
         public void ScheduleTask(SystemAction action, long timeSettledInSeconds)

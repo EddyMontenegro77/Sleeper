@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Sleeper.Tests.Application.Services.System
 {
-    public class TaskSchedulerClockTests
+    public class TaskSchedulerClockedTests
     {
         private static readonly SystemAction Sleep = new(SystemActionKind.Sleep);
         private static readonly SystemAction Shutdown = new(SystemActionKind.Shutdown);
@@ -98,6 +98,87 @@ namespace Sleeper.Tests.Application.Services.System
             service.ScheduleTask(Sleep, 1);
 
             Assert.True(await executor.WaitForCallsAsync(2, Wait, Ct));
+        }
+
+        [Fact]
+        public async Task TimeUpdated_IsRaisedWhenTimerTicks()
+        {
+            var executor = new FakeSystemActionExecutor();
+            var service = new TaskSchedulerService(executor);
+
+            var receivedUpdate = new TaskCompletionSource<TimeSpan>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
+            service.RemainingTimeChanged += remaining =>
+                receivedUpdate.TrySetResult(remaining);
+
+            service.ScheduleTask(Sleep, 5);
+
+            var winner = await Task.WhenAny(
+                receivedUpdate.Task,
+                Task.Delay(Wait, Ct));
+
+            service.Cancel();
+
+            Assert.Same(receivedUpdate.Task, winner);
+        }
+
+        [Fact]
+        public async Task TimeUpdated_ReportsRemainingTime()
+        {
+            var service = new TaskSchedulerService(
+                new FakeSystemActionExecutor());
+
+            var receivedUpdate = new TaskCompletionSource<TimeSpan>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
+            service.RemainingTimeChanged += remaining =>
+                receivedUpdate.TrySetResult(remaining);
+
+            service.ScheduleTask(Sleep, 3);
+
+            var winner = await Task.WhenAny(
+                receivedUpdate.Task,
+                Task.Delay(Wait, Ct));
+
+            service.Cancel();
+
+            Assert.Same(receivedUpdate.Task, winner);
+            Assert.Equal(TimeSpan.FromSeconds(2), receivedUpdate.Task.Result);
+        }
+
+        [Fact]
+        public async Task TimeUpdated_IsNotRaisedAfterPause()
+        {
+            var service = new TaskSchedulerService(
+                new FakeSystemActionExecutor());
+
+            var count = 0;
+
+            var firstUpdate = new TaskCompletionSource(
+                TaskCreationOptions.RunContinuationsAsynchronously);
+
+            service.RemainingTimeChanged += _ =>
+            {
+                if (Interlocked.Increment(ref count) == 1)
+                    firstUpdate.TrySetResult();
+            };
+
+            service.ScheduleTask(Sleep, 10);
+
+            var received = await Task.WhenAny(
+                firstUpdate.Task,
+                Task.Delay(Wait, Ct));
+
+            Assert.Same(firstUpdate.Task, received);
+
+            service.Pause();
+
+            var countAtPause = Volatile.Read(ref count);
+
+            await Task.Delay(TimeSpan.FromSeconds(1.5), Ct);
+
+            Assert.Equal(countAtPause, Volatile.Read(ref count));
         }
     }
 }
