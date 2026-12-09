@@ -1,6 +1,6 @@
-﻿namespace Sleeper.Domain.Enums
+﻿namespace Sleeper.Domain.Enums.Timers
 {
-    public enum TimerActions
+    public enum TimerActionKind
     {
         Start,
         Stop,
