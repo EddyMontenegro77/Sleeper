@@ -11,8 +11,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Interfaces\Network\" />
-    <Folder Include="Interfaces\QR\" />
     <Folder Include="Services\Network\" />
     <Folder Include="UseCases\" />
   </ItemGroup>

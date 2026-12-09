@@ -1,6 +1,6 @@
 ﻿namespace Sleeper.Application.Interfaces.Network
 {
-    internal interface INetworkInfo
+    public interface INetworkInfo
     {
         string? GetLocalIpAddress();
     }

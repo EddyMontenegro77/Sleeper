@@ -12,7 +12,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Network\" />
     <Folder Include="QR\" />
     <Folder Include="Web\API\Endpoints\" />
     <Folder Include="Web\Middleware\Security\" />
