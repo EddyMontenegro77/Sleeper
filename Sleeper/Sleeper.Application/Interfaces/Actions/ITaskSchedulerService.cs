@@ -2,7 +2,7 @@
 
 namespace Sleeper.Application.Interfaces.System
 {
-    internal interface ITaskSchedulerService
+    public interface ITaskSchedulerService
     {
         event Action<TimeSpan>? RemainingTimeChanged;
 
