@@ -15,10 +15,9 @@
     <Folder Include="Network\" />
     <Folder Include="QR\" />
     <Folder Include="Web\API\Endpoints\" />
-    <Folder Include="Web\API\Contracts\" />
     <Folder Include="Web\Middleware\Security\" />
     <Folder Include="Web\API\Handlers\" />
-    <Folder Include="Web\WebSockets\Contracts\" />
+    <Folder Include="Web\Contracts\" />
     <Folder Include="Web\WebSockets\Handlers\" />
   </ItemGroup>
 
