@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Sleeper.Application\Sleeper.Application.csproj" />
     <ProjectReference Include="..\Sleeper.Domain\Sleeper.Domain.csproj" />
+    <ProjectReference Include="..\Sleeper.Infrastructure\Sleeper.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
