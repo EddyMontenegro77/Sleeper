@@ -40,8 +40,11 @@ dotnet test Sleeper/Sleeper.slnx
 
 ## Screenshots
 
-Replace each placeholder link with the URL of the corresponding hosted screenshot.
+### Desktop application
+![Sleeper desktop application](https://i.ibb.co/KpmcgMBD/Captura-de-pantalla-2026-12-09-030147.png)
 
-- Desktop application: [SCREENSHOT_URL_DESKTOP](<SCREENSHOT_URL_DESKTOP>)
-- Desktop timer running: [SCREENSHOT_URL_DESKTOP_TIMER](<SCREENSHOT_URL_DESKTOP_TIMER>)
-- Web controller: [SCREENSHOT_URL_WEB](<SCREENSHOT_URL_WEB>)
+### Desktop timer running
+![Sleeper desktop timer running](https://i.ibb.co/gZ417dsb/Captura-de-pantalla-2026-12-09-030154.png)
+
+### Web controller
+![Sleeper web controller](https://i.ibb.co/ym59wgTn/Captura-de-pantalla-2026-12-09-030215.png)
