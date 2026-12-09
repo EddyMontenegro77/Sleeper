@@ -30,21 +30,6 @@ public class LoggingSystemActionExecutorTests
     }
 
     [Fact]
-    public async Task ExecuteAsync_ShouldCompleteSuccessfully_ForCustomAction()
-    {
-        var action = new SystemAction(
-            SystemActionKind.Custom,
-            "echo test");
-
-        var exception = await Record.ExceptionAsync(
-            () => _executor.ExecuteAsync(
-            action,
-            TestContext.Current.CancellationToken));
-
-        Assert.Null(exception);
-    }
-
-    [Fact]
     public async Task ExecuteAsync_ShouldReturnCompletedTask()
     {
         var action = new SystemAction(SystemActionKind.Shutdown);

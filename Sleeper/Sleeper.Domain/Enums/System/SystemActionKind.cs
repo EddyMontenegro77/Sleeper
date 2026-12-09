@@ -7,6 +7,5 @@
         Hibernate,
         Restart,
         LogOff,
-        Custom,
     }
 }

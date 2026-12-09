@@ -20,7 +20,6 @@ public partial class WindowsSystemActionExecutor : ISystemActionExecutor
             SystemActionKind.LogOff => RunAsync("shutdown", "/l", cancellationToken),
             SystemActionKind.Hibernate => RunAsync("shutdown", "/h", cancellationToken),
             SystemActionKind.Sleep => SleepAsync(),
-            SystemActionKind.Custom => RunAsync("cmd.exe", $"/c {action.Command}", cancellationToken),
             _ => throw new ArgumentOutOfRangeException(nameof(action), action.Kind, "Unsupported action.")
         };
     }

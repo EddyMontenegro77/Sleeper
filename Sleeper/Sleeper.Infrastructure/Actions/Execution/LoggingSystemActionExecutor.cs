@@ -8,7 +8,7 @@ public class LoggingSystemActionExecutor : ISystemActionExecutor
 {
     public Task ExecuteAsync(SystemAction action, CancellationToken cancellationToken = default)
     {
-        Debug.WriteLine($"[Sleeper] Would execute: {action.Kind} {action.Command}");
+        Debug.WriteLine($"[Sleeper] Would execute: {action.Kind}");
         return Task.CompletedTask;
     }
 }
