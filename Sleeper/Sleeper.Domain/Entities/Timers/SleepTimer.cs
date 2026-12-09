@@ -13,6 +13,7 @@ namespace Sleeper.Domain.Entities.Timers
         private readonly Lock _gate = new();
 
         public event Action? Finished;
+        public event Action<TimeSpan>? RemainingTimeChanged;
 
         public SleepTimer(long timeSettled = DefaultDurationInSecondsValue)
         {
@@ -116,6 +117,8 @@ namespace Sleeper.Domain.Entities.Timers
         {
             if (_remainingTime > TimeSpan.Zero)
                 _remainingTime -= Step;
+
+            RemainingTimeChanged?.Invoke(_remainingTime);
         }
 
         public TimeSpan GetRemainingTime()

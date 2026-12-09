@@ -1,5 +1,6 @@
-﻿using Xunit;
+﻿
 using Sleeper.Domain.Entities.Timers;
+using Xunit;
 
 namespace Sleeper.Tests.Domain.Entities.Timers
 {
@@ -12,7 +13,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.AdjustDurationBySeconds(30);
 
-            Assert.Equal(TimeSpan.FromSeconds(90), timer.GetRemainingTime());
+            Assert.Equal(
+                TimeSpan.FromSeconds(90),
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -22,7 +25,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.AdjustDurationBySeconds(-30);
 
-            Assert.Equal(SleepTimer.DefaultDurationInSeconds, timer.GetRemainingTime());
+            Assert.Equal(
+                SleepTimer.DefaultDurationInSeconds,
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -30,7 +35,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
         {
             var timer = new SleepTimer(60);
 
-            Assert.Equal(TimeSpan.FromSeconds(60), timer.GetRemainingTime());
+            Assert.Equal(
+                TimeSpan.FromSeconds(60),
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -40,7 +47,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.AdjustDurationBySeconds(-10);
 
-            Assert.Equal(TimeSpan.FromSeconds(50), timer.GetRemainingTime());
+            Assert.Equal(
+                TimeSpan.FromSeconds(50),
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -50,7 +59,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.AdjustDurationBySeconds(-30);
 
-            Assert.Equal(SleepTimer.DefaultDurationInSeconds, timer.GetRemainingTime());
+            Assert.Equal(
+                SleepTimer.DefaultDurationInSeconds,
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -61,7 +72,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
             timer.AdjustDurationBySeconds(30);
             timer.Reset();
 
-            Assert.Equal(TimeSpan.FromSeconds(60), timer.GetRemainingTime());
+            Assert.Equal(
+                TimeSpan.FromSeconds(60),
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -71,7 +84,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.SetDuration(20);
 
-            Assert.Equal(TimeSpan.FromSeconds(20), timer.GetRemainingTime());
+            Assert.Equal(
+                TimeSpan.FromSeconds(20),
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -81,7 +96,9 @@ namespace Sleeper.Tests.Domain.Entities.Timers
 
             timer.SetDuration(-5);
 
-            Assert.Equal(SleepTimer.DefaultDurationInSeconds, timer.GetRemainingTime());
+            Assert.Equal(
+                SleepTimer.DefaultDurationInSeconds,
+                timer.GetRemainingTime());
         }
 
         [Fact]
@@ -96,6 +113,38 @@ namespace Sleeper.Tests.Domain.Entities.Timers
             });
 
             Assert.Null(error);
+        }
+
+        [Fact]
+        public void AdjustDurationWhilePaused_ChangesRemainingTime()
+        {
+            var timer = new SleepTimer(60);
+
+            timer.Start();
+            timer.Pause();
+
+            timer.AdjustDurationBySeconds(30);
+
+            Assert.Equal(
+                TimeSpan.FromSeconds(90),
+                timer.GetRemainingTime());
+        }
+
+        [Fact]
+        public void Reset_WhilePaused_RestoresSettledDuration()
+        {
+            var timer = new SleepTimer(60);
+
+            timer.AdjustDurationBySeconds(30);
+
+            timer.Start();
+            timer.Pause();
+
+            timer.Reset();
+
+            Assert.Equal(
+                TimeSpan.FromSeconds(60),
+                timer.GetRemainingTime());
         }
     }
 }
